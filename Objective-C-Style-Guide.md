@@ -1,4 +1,4 @@
-# NYTimes Objective-C Style Guide
+*Note: Realm uses a variation on the NY Times styleguide. We only add, not modify. Take a look at [History](https://github.com/Tightdb/tightdb_objc/wiki/_history) for an overview of these additions.*
 
 This style guide outlines the coding conventions of the iOS team at The New York Times. We welcome your feedback in [issues](https://github.com/NYTimes/objetive-c-style-guide/issues), [pull requests](https://github.com/NYTimes/objetive-c-style-guide/pulls) and [tweets](https://twitter.com/nytimesmobile). Also, [we're hiring](http://jobs.nytco.com/job/New-York-iOS-Developer-Job-NY/2572221/).
 
@@ -35,6 +35,7 @@ Here are some of the documents from Apple that informed the style guide. If some
 * [Booleans](#booleans)
 * [Singletons](#singletons)
 * [Xcode Project](#xcode-project)
+* [Line Length](#line-length)
 
 ## Dot-Notation Syntax
 
@@ -137,6 +138,17 @@ In method signatures, there should be a space after the scope (-/+ symbol). Ther
 ```objc
 - (void)setExampleText:(NSString *)text image:(UIImage *)image;
 ```
+
+A new line should be placed at the start of every method to increase readability.
+
+**For Example**:
+```objc
+- (void)setExampleText:(NSString *)text image:(UIImage *)image {
+    
+    // Code begins here...
+}
+```
+
 ## Variables
 
 Variables should be named as descriptively as possible. Single letter variable names should be avoided except in `for()` loops.
@@ -426,6 +438,10 @@ This will prevent [possible and sometimes prolific crashes](http://cocoasamurai.
 The physical files should be kept in sync with the Xcode project files in order to avoid file sprawl. Any Xcode groups created should be reflected by folders in the filesystem. Code should be grouped not only by type, but also by feature for greater clarity.
 
 When possible, always turn on "Treat Warnings as Errors" in the target's Build Settings and enable as many [additional warnings](http://boredzo.org/blog/archives/2009-11-07/warnings) as possible. If you need to ignore a specific warning, use [Clang's pragma feature](http://clang.llvm.org/docs/UsersManual.html#controlling-diagnostics-via-pragmas).
+
+## Line Length
+
+Lines of code should strive to be under 100 characters wide. Xcode has a setting under "Text Editing"->"Page guide at column" that helps remember this rule. When lines exceed this maximum length, it should be broken up into multiple lines, by using colon alignment where applicable.
 
 # Other Objective-C Style Guides
 
