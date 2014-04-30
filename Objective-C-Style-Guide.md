@@ -1,4 +1,4 @@
-*Note: Realm uses a variation on the NY Times styleguide. We only add, not modify. Take a look at [History](https://github.com/Tightdb/tightdb_objc/wiki/_history) for an overview of these additions.*
+*Note: Realm uses a variation on the NY Times styleguide. We only add, not modify. Take a look at [History](https://github.com/Tightdb/tightdb_objc/wiki/Objective-C-Style-Guide/_history) for an overview of these additions.*
 
 This style guide outlines the coding conventions of the iOS team at The New York Times. We welcome your feedback in [issues](https://github.com/NYTimes/objetive-c-style-guide/issues), [pull requests](https://github.com/NYTimes/objetive-c-style-guide/pulls) and [tweets](https://twitter.com/nytimesmobile). Also, [we're hiring](http://jobs.nytco.com/job/New-York-iOS-Developer-Job-NY/2572221/).
 
