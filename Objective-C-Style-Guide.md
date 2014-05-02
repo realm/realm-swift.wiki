@@ -33,6 +33,7 @@ Here are some of the documents from Apple that informed the style guide. If some
 * [Singletons](#singletons)
 * [License](#license)
 * [Xcode Project](#xcode-project)
+* [Provisioning Profile](#provisioning-profile)
 * [Line Length](#line-length)
 
 ## Dot-Notation Syntax
@@ -462,6 +463,10 @@ All files should include the following header:
 The physical files should be kept in sync with the Xcode project files in order to avoid file sprawl. Any Xcode groups created should be reflected by folders in the filesystem. Code should be grouped not only by type, but also by feature for greater clarity.
 
 When possible, always turn on "Treat Warnings as Errors" in the target's Build Settings and enable as many [additional warnings](http://boredzo.org/blog/archives/2009-11-07/warnings) as possible. If you need to ignore a specific warning, use [Clang's pragma feature](http://clang.llvm.org/docs/UsersManual.html#controlling-diagnostics-via-pragmas).
+
+## Provisioning Profile
+
+Please use the “TightDb Denmark ApS” team profile for all apps. If it’s not available to you in Xcode, please ask Brian or Bjarne to add you.
 
 ## Line Length
 
