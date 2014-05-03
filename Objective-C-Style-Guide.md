@@ -21,6 +21,7 @@ Here are some of the documents from Apple that informed the style guide. If some
 * [Variables](#variables)
 * [Naming](#naming)
 * [Comments](#comments)
+  * [Documentation](#documentation)
 * [Init & Dealloc](#init-and-dealloc)
 * [Literals](#literals)
 * [CGRect Functions](#cgrect-functions)
@@ -227,6 +228,76 @@ id varnm;
 When they are needed, comments should be used to explain **why** a particular piece of code does something. Any comments that are used must be kept up-to-date or deleted.
 
 Block comments should generally be avoided, as code should be as self-documenting as possible, with only the need for intermittent, few-line explanations. This does not apply to those comments used to generate documentation.
+
+### Documentation
+Internal documentation meant only for developers reading the source should use the `// ` syntax.
+
+Long-form documentation should be done via markdown files under docs, not inline with the code.
+
+We use [appledoc](https://github.com/tomaz/appledoc) to generate our class documentation from inline comments.
+
+**Please add & maintain an overview at the top of every class**:
+
+```objc
+/**
+ 
+ <ClassName> does blah and bleh
+ 
+ Some paragraph (indented by 1 space)
+    
+    Some code sample (idented by 1 space + 1 tab, with a newline at the top & bottom)
+ 
+ Another paragraph with **bold** and *italics*.
+ CamelCase words get automatically lined to the corresponding class in our docs.
+ For plural versions, use: ClassName(s) 
+ 
+ @warning A warming of some sort. Always at the bottom
+ @warning You can have multiple warnings
+ @bug A known bug or temporary limitation
+ */
+``` 
+
+**Please group methods & properties by Task**, and order all members of a task according to its importance (likelihood it will be necessary or looked for). Order tasks according to discovery order (e.g. you must be able to write to a structure first before you can query or read anything from it!) Task names should begin with a verbs and not use class names, e.g. “Reading from a Table”, _not_ “RLMTable Read Operations”.  
+You can create a Task by adding the following separator between groups of methods & properties. All properties & methods should be grouped under a Task, or they should not generate any docs (i.e. be publicly hidden and assumed never to be used by any external developers).
+
+```objc
+/**---------------------------------------------------------------------------------------
+ *  @name Writing & Updating Objects in a Table
+ *  ---------------------------------------------------------------------------------------
+ */
+```
+
+**Please document all methods & properties that are meant to be used by developers**. You should use class names in those descriptions. All sentences should begin with a capital letter and end with a period. [VV-Documenter-Xcode](https://github.com/onevcat/VVDocumenter-Xcode) can help generate the necessary comment blocks. Please be sure to configure it to begin all lines with a whitespace instead of its default. ![](http://note.io/1pYBWx1)
+
+Example for properties:
+
+```objc
+/**
+ Number of objects in this RLMTable.
+ */
+@property (nonatomic, readonly) NSUInteger rowCount;
+```
+
+Example for methods:
+
+```objc
+/**
+ One sentence describing what the method does in English; this will be the description of the function. Indented by one space.
+
+ Any further paragraphs will be displayed under “discussion”. Also indented by one space.
+ 
+    A code sample, indented by 1 space + 1 tab. Optional if the method is simple to use
+ 
+ @warning A warning, usually displayed at the bottom.
+ @bug A bug or temporary limitation. Keep it grouped with other bugs or warnings, with an empty line above and below.
+ 
+ @param paramName 1 or 2 sentence description of the param. Include the type it accepts if unclear.
+ @param param2Name Keep params grouped together, with an empty line above and below.
+ 
+ @return 1 or 2 sentence description of what is returned. Include the type if (id).
+ */
+```
+
 
 ## init and dealloc
 
