@@ -535,6 +535,12 @@ The physical files should be kept in sync with the Xcode project files in order 
 
 When possible, always turn on "Treat Warnings as Errors" in the target's Build Settings and enable as many [additional warnings](http://boredzo.org/blog/archives/2009-11-07/warnings) as possible. If you need to ignore a specific warning, use [Clang's pragma feature](http://clang.llvm.org/docs/UsersManual.html#controlling-diagnostics-via-pragmas).
 
+Use the [Github Objective-C .gitignore file](https://github.com/github/gitignore/blob/master/Objective-C.gitignore) on new projects.
+
+Project organization should be set to “TightDB, Inc.”
+
+For sample apps, use io.realm.Realm<appName>Example as the bundle identifier
+
 ## Provisioning Profile
 
 Please use the “TightDb Denmark ApS” team profile for all apps. If it’s not available to you in Xcode, please ask Brian or Bjarne to add you.
