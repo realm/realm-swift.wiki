@@ -2,7 +2,7 @@
 
 The core library does not provide much safety on operations. It is assumed that the application programmer is aware of this, and develop application with as many safe guards as it requires in order to end with a stable and robust application.
 
-The Objective C binding is in these terms an application using the core library. We must add as much error handling as we need to make the binding as pleasant as possible. Pleasant in this context means that error messages are easy to understand and help the app developer to find bug quickly. Moreover, we should try to craft the binding so error states will be entered on rare circumstances.
+The Objective C binding is in these terms an application using the core library. We must add as much error handling as we need to make the binding as pleasant as possible. Pleasant in this context means that error messages are easy to understand and help the app developer to find bugs quickly. Moreover, we should try to craft the binding so error states will be entered on rare circumstances.
 
 In many cases we wish to be able to switch on and off the error handling. For the typical developer, error handling is the best option but switching off the error handling will probably result in faster and smaller code.
 
