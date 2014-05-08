@@ -15,7 +15,7 @@ The throw exception (from Objective C) should contain information which will mak
 * the name of selector/method
 * a descriptive message using the terminology found in the Objective C binding
 
-The try-catch code will be identical in many places, so a general solution to maximize code reuse is desirable. Two options can easily be identified:
+The try-catch code will be identical in much places, so a general solution to maximise code reuse is desirable. Two options can easily be identified:
 
 * Old-school C macro
 * Objective C function with code block
@@ -59,7 +59,7 @@ Many core operations will allocate memory, including adding rows to a table, and
     *** error: can't allocate region
     *** set a breakpoint in malloc_error_break to debug
 
-Similar error messages are thrown when `new` (C++ style allocation) runs out of memory. The above error message does not make it clear for the app developer where in the app the error occurred and a debugging session is required in order to locate the issue.
+Similar error messages are throws when `new` (C++ style allocation) runs out of memory. The above error message does not make it clear for the app developer where in her app it comes from but a debugging session is required in order to locate the issue.
 
 Some app developers might subscribe to a low-memory notification. These apps might close gracefully when they receive such a notification.
 
@@ -68,17 +68,19 @@ We could argue that we do not wish to catch out-of-memory exception from the cor
 ## Is table attached
 
 Tables, subtables, and descriptors are attached to groups (in core library terminology) but can be 
-unattached during certain operations. Accessing a unattached table is possible but the result is undefined. It is important that we try to prevent this from happening in the design of the Objective C API. So to be safe, we must check if a table is attached before accessing it. This means that every method which uses a table must do at the very beginning:
+unattached during certain operations. Accessing a unattached table is possible but the return is undefined. It is important that we try to prevent this from happening in the design of the Objective C API. But to be safe, we should check if a table is attached or not before accessing it. This means that every selector/method which uses a table must do at the very beginning:
 
     if (!table.is_attached()) {
         @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
     }
 
-Moreover, even attached tables can have undefined behavior if the table has a shared descriptor (typically, a mixed column with subtables). This means that before accessing a table we must check for unshared descriptors:
+Moreover, even attached tables can have undefined behaviour if the table has a shared descriptor (typically, a column of subtables). This means that before accessing a table we must check for unshared descriptors:
 
     if (table.has_shared_type()) {
         @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
     }
+
+Subtables are delicate entities. When a column is of the table type (subtable) all the subtables share the descriptor. This means that updates to the descriptor affects all subtables and the parent table. 
 
 ## Is query valid
 
@@ -88,15 +90,23 @@ As we move to `NSPredicate` it is hard to imagine that a query is invalid. When 
     {
         string msg = query->validate(); // use msg in exception below
         if (msg != "") {
-            @throw [NSException exceptionWithName: @"realm:internal_error" ... ];
+            @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
         }
     }
 
 ## Is view attached
 
-Similar to tables views can become unattached if the underlaying table is changed. Any method which involves a view must have the following check:
+Similar to tables views can become unattached if the underlaying table is changed. Any selector/method which involves a view must have the following check:
 
     if (!view.is_attached()) {
         @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
     }
 
+## Current state of error handling
+
+Currently, we have almost none error handling in the Objective C binding. The binding throws exceptions a number of places but primarily simply by using the `@throw` keyword. Moreover, we have a number of C macros which are used but much: 
+
+* `REALM_EXCEPTION_HANDLER_SETTERS`
+* `REALM_EXCEPTION_ERRHANDLER`
+* `REALM_EXCEPTION_HANDLER_COLUMN_INDEX_VALID`
+* `REALM_EXCEPTION_HANDLER_CORE_EXCEPTION`
