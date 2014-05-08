@@ -139,12 +139,12 @@ In method signatures, there should be a space after the scope (-/+ symbol). Ther
 - (void)setExampleText:(NSString *)text image:(UIImage *)image;
 ```
 
-A new line should be placed at the start of every method to increase readability.
+The beginning brace should have it's own line.
 
 **For Example**:
 ```objc
-- (void)setExampleText:(NSString *)text image:(UIImage *)image {
-    
+- (void)setExampleText:(NSString *)text image:(UIImage *)image 
+{    
     // Code begins here...
 }
 ```
