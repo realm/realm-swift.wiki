@@ -12,8 +12,13 @@ The core library - and the C++ runtime system - throw exceptions in case of erro
 
 The throw exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
 
+* exception name
 * the name of selector/method
 * a descriptive message using the terminology found in the Objective C binding
+
+In order to make it easier for the app developer to understand our exceptions, we should try to keep the number of exceptions to a minimum. A set of exceptions should be:
+
+
 
 The try-catch code will be identical in much places, so a general solution to maximise code reuse is desirable. Two options can easily be identified:
 
@@ -39,6 +44,8 @@ and calls to the core library can be wrapped as:
 It is easy to disable the try/catch block by redefining the macros as:
 
     #define TRY_CATCHALL(__func) __func
+
+Notice that we currently are using a set of C macros (see section "Current state of error handling").
 
 ### Function with code block
 
@@ -101,6 +108,7 @@ Similar to tables views can become unattached if the underlaying table is change
     if (!view.is_attached()) {
         @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
     }
+
 
 ## Current state of error handling
 
