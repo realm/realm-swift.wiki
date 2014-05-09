@@ -18,7 +18,13 @@ The throw exception (from Objective C) should contain information which will mak
 
 In order to make it easier for the app developer to understand our exceptions, we should try to keep the number of exceptions to a minimum. A set of exceptions should be:
 
-
+* Internal errors (core errors)
+* Out-of-memory
+* A table is unattached (what to say it when tables are not exposed to developers?)
+* Has a shared descriptor (what to say it when descriptors are not exposed to developers?)
+* Invalid values (e.g., trying to use an `NSString` for a float property)
+* Writing to something which is read-only
+* Out-of-bound or wrong property name (e.g., when doing `obj[@"age"]` and no property have the name `age`)
 
 The try-catch code will be identical in much places, so a general solution to maximise code reuse is desirable. Two options can easily be identified:
 
