@@ -1,3 +1,4 @@
+* Should be self-contained. Include a (versioned) copy of our statically linked c++ library in the repo and configure the Xcode project to link against that.
 * README
     * Combine & Rewrite the two README files
     * README should include instructions to generate the docs
