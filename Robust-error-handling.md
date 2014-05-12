@@ -1,14 +1,18 @@
 # Robust error handling
 
-The core library does not provide much safety on operations. It is assumed that the application programmer is aware of this, and develop application with as many safe guards as it requires in order to end with a stable and robust application.
+There are two kinds of errors, those that can be avoided by the application by using the library correctly, and those that are unavoidable either in principle or in practice. From the point of view of the core library, an avoidable error causes undefined behavior (probably a crash), while an unavoidable error causes an exception to be thrown.
 
-The Objective C binding is in these terms an application using the core library. We must add as much error handling as we need to make the binding as pleasant as possible. Pleasant in this context means that error messages are easy to understand and help the app developer to find bugs quickly. Moreover, we should try to craft the binding so error states will be entered on rare circumstances.
+A Cocoa library should have no undefined behavior, so our language binding must always check arguments and object states before calling the core library. Further more, in Cocoa exceptions are used mostly for debugging, and are generally unsuitable for errors that an application must be able to recover from. Cocoa offers `NSError` as a means to report errors from which an application must be able to recover from.
 
-In many cases we wish to be able to switch on and off the error handling. For the typical developer, error handling is the best option but switching off the error handling will probably result in faster and smaller code.
+The general rule is therefore as follows: Avoidable errors must be caught by checks in the language binding, and reported to the application by throwing Objective-C exceptions. Unavoidable errors (in the form of exceptions from the core library), must be caught in the language binding and reported to the application via the `NSError` method.
+
+Since exceptions are used for debugging in Cocoa, they should provide a reasonable amount of information about the error that occurred to make it as easy as possible for the application developer to identify the problem.
+
+It might be useful for developers of the language binding to be able to disable the error handling temporarily, for example to measure how expensive it is.
 
 ## Exceptions 
 
-The core library - and the C++ runtime system - throw exceptions in case of errors. We wish to catch these at runtime. To identify if a method can throw an exception, you must look at the header file of the core. Methods marked `TIGHTDB_NOEXCEPT` do not throw - any method not marked `TIGHTDB_NOEXCEPT` can throw exception and must be wrapped in a try/catch block.
+The core library - and the C++ runtime system - throw exceptions in case of unavoidable errors. We need to catch these in the binding. To find out whether a method can throw an exception, you must look at the relevant header file in the core library. Methods marked `TIGHTDB_NOEXCEPT` do not throw - any method not marked `TIGHTDB_NOEXCEPT` can throw exception and must be wrapped in a try/catch block.
 
 The throw exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
 
