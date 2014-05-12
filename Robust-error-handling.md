@@ -6,7 +6,7 @@ A Cocoa library should have no undefined behavior, so our language binding must 
 
 The general rule is therefore as follows: Avoidable errors must be caught by checks in the language binding, and reported to the application by throwing Objective-C exceptions. Unavoidable errors (in the form of exceptions from the core library), must be caught in the language binding and reported to the application via the `NSError` method.
 
-Since exceptions are used for debugging in Cocoa, they should provide a reasonable amount of information about the error that occurred to make it as easy as possible for the application developer to identify the problem.
+Since exceptions are used for debugging in Cocoa, they should provide a reasonable amount of information about the error that occurred, to make it as easy as possible for the application developer to identify the problem.
 
 It might be useful for developers of the language binding to be able to disable the error handling temporarily, for example to measure how expensive it is.
 
