@@ -14,7 +14,9 @@ It might be useful for developers of the language binding to be able to disable 
 
 The core library - and the C++ runtime system - throw exceptions in case of unavoidable errors. We need to catch these in the binding. To find out whether a method can throw an exception, you must look at the relevant header file in the core library. Methods marked `TIGHTDB_NOEXCEPT` do not throw - any method not marked `TIGHTDB_NOEXCEPT` can throw exception and must be wrapped in a try/catch block.
 
-The throw exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
+"out of memory" is reported by the core library via an `std::bad_alloc` exception (since it is in the "unavoidable" category).
+
+The thrown exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
 
 * exception name
 * the name of selector/method
