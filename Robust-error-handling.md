@@ -8,7 +8,7 @@ In many cases we wish to be able to switch on and off the error handling. For th
 
 ## Exceptions 
 
-The core library - and the C++ runtime system - throw exceptions in case of errors. We wish to catch these at runtime. 
+The core library - and the C++ runtime system - throw exceptions in case of errors. We wish to catch these at runtime. To identify if a method can throw an exception, you must look at the header file of the core. Methods marked `TIGHTDB_NOEXCEPT` do not throw - any method not marked `TIGHTDB_NOEXCEPT` can throw exception and must be wrapped in a try/catch block.
 
 The throw exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
 
@@ -114,7 +114,6 @@ Similar to tables views can become unattached if the underlaying table is change
     if (!view.is_attached()) {
         @thow [NSException exceptionWithName: @"realm:internal_error" ... ];
     }
-
 
 ## Current state of error handling
 
