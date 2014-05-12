@@ -2,7 +2,7 @@
 
 There are two kinds of errors, those that can be avoided by the application by using the library correctly, and those that are unavoidable either in principle or in practice. From the point of view of the core library, an avoidable error causes undefined behavior (probably a crash), while an unavoidable error causes an exception to be thrown.
 
-A Cocoa library should have no undefined behavior, so our language binding must always check arguments and object states before calling the core library. Further more, in Cocoa exceptions are used mostly for debugging, and are generally unsuitable for errors that an application must be able to recover from. Cocoa offers `NSError` as a means to report errors from which an application must be able to recover from.
+A Cocoa library should have no undefined behavior, so our language binding must always check arguments and object states before calling the core library. Further more, in Cocoa, exceptions are used mostly for debugging, and are generally unsuitable for errors that an application must be able to recover from. Cocoa offers `NSError` as a means to report errors from which an application must be able to recover from.
 
 The general rule is therefore as follows: Avoidable errors must be caught by checks in the language binding, and reported to the application by throwing Objective-C exceptions. Unavoidable errors (in the form of exceptions from the core library), must be caught in the language binding and reported to the application via the `NSError` method.
 
