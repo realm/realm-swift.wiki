@@ -6,6 +6,8 @@ A Cocoa library should have no undefined behavior, so our language binding must 
 
 The general rule is therefore as follows: Avoidable errors must be caught by checks in the language binding, and reported to the application by throwing Objective-C exceptions. Unavoidable errors (in the form of exceptions from the core library), must be caught in the language binding and reported to the application via the `NSError` method.
 
+The "out of memory" error is a special case. While it is in the "unavoidable" category, we are not prepared to add an extra `NSError` argument to all the functions that could potentially fail in this way. Instead we consider "out of memory" to be an error that applications are not prepared to recover from, which means that we can report it using an Objective-C exception.
+
 Since exceptions are used for debugging in Cocoa, they should provide a reasonable amount of information about the error that occurred, to make it as easy as possible for the application developer to identify the problem.
 
 It might be useful for developers of the language binding to be able to disable the error handling temporarily, for example to measure how expensive it is.
@@ -13,8 +15,6 @@ It might be useful for developers of the language binding to be able to disable 
 ## Exceptions 
 
 The core library - and the C++ runtime system - throw exceptions in case of unavoidable errors. We need to catch these in the binding. To find out whether a method can throw an exception, you must look at the relevant header file in the core library. Methods marked `TIGHTDB_NOEXCEPT` do not throw - any method not marked `TIGHTDB_NOEXCEPT` can throw exception and must be wrapped in a try/catch block.
-
-"out of memory" is reported by the core library via an `std::bad_alloc` exception (since it is in the "unavoidable" category).
 
 The thrown exception (from Objective C) should contain information which will make it easier for an app developer to locate the error. Relevant information could include:
 
