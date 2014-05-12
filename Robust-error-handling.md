@@ -118,7 +118,7 @@ Similar to tables views can become unattached if the underlaying table is change
 
 ## Current state of error handling
 
-Currently, we have almost none error handling in the Objective C binding. The binding throws exceptions a number of places but primarily simply by using the `@throw` keyword. Moreover, we have a number of C macros which are used but much: 
+Currently, we have almost no error handling in the Objective C binding. The binding throws exceptions a number of places but primarily simply by using the `@throw` keyword. Moreover, we have a number of C macros which are used but not much: 
 
 * `REALM_EXCEPTION_HANDLER_SETTERS`
 * `REALM_EXCEPTION_ERRHANDLER`
