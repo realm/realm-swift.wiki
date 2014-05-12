@@ -26,7 +26,7 @@ In order to make it easier for the app developer to understand our exceptions, w
 * Writing to something which is read-only
 * Out-of-bound or wrong property name (e.g., when doing `obj[@"age"]` and no property have the name `age`)
 
-The try-catch code will be identical in much places, so a general solution to maximise code reuse is desirable. Two options can easily be identified:
+The try-catch code will be identical in many places, so a general solution to maximise code reuse is desirable. Two options can easily be identified:
 
 * Old-school C macro
 * Objective C function with code block
