@@ -6,7 +6,7 @@ The purpose of the present design document is to discuss the possibilities to en
 
 ## Network
 
-REST is typically using HTTP (and HTTPS) to send and receive data over the internet. A full REST interface is a very large project. 3rd party frameworks like [RESTKit](http://www.restkit.org) exist. In general we should avoid depending on frameworks than Apple's official supported framework. Moreover, Mantle lets the user implement the selectors `JSONKeyPathByPropertyKeys` (mapping from property names to JSON keys) and `JSONTransformerForKey` (non-standard serialisation of an object's property values).
+REST is typically using HTTP (and HTTPS) to send and receive data over the internet. A full REST interface is a very large project. 3rd party frameworks like [RESTKit](http://www.restkit.org) exist. In general we should avoid depending on frameworks than Apple's official supported framework. 
 
 If we set the bar a bit lower the `NSURLConnection` can be used to fetch (`GET`) and send (`POST`) data from and to the backend server. Using `NSURLConnection` is probably an acceptable solution to begin with.
 
@@ -20,4 +20,4 @@ Today, the core library has a method (both the `Table` and `TableView` classes) 
 
 Instead of depending on 3rd party frameworks we should support the user in declaring a bijective mapping between property names and JSON keys. The mapping should not have to be a perfect bijective mapping. Within the new object store (`RLMObject`) it is possible to mark properties as transient by implementing the `ignoreProperties` selector.
 
-The user/app developer can craft the mapping by implementing a protocol. The name `RLMJSONSerialization` reminds of the name used by Mantle than app developers can easily begin to use it.
+The user/app developer can craft the mapping by implementing a protocol. The name `RLMJSONSerialization` reminds of the name used by Mantle than app developers can easily begin to use it. Moreover, Mantle lets the user implement the selectors `JSONKeyPathByPropertyKeys` (mapping from property names to JSON keys) and `JSONTransformerForKey` (non-standard serialisation of an object's property values). 
