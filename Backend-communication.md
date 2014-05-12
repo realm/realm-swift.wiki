@@ -6,7 +6,7 @@ The purpose of the present design document is to discuss the possibilities to en
 
 ## Network
 
-REST is typically using HTTP (and HTTPS) to send and receive data over the internet. A full REST interface is a very large project. 3rd party frameworks like [RESTKit](http://www.restkit.org) exist. In general we should avoid depending on frameworks than Apple's official supported framework.
+REST is typically using HTTP (and HTTPS) to send and receive data over the internet. A full REST interface is a very large project. 3rd party frameworks like [RESTKit](http://www.restkit.org) exist. In general we should avoid depending on frameworks than Apple's official supported framework. Moreover, Mantle lets the user implement the selectors `JSONKeyPathByPropertyKeys` (mapping from property names to JSON keys) and `JSONTransformerForKey` (non-standard serialisation of an object's property values).
 
 If we set the bar a bit lower the `NSURLConnection` can be used to fetch (`GET`) and send (`POST`) data from and to the backend server. Using `NSURLConnection` is probably an acceptable solution to begin with.
 
@@ -16,7 +16,7 @@ If we assume that JSON is used by most APIs at backend servers we must be able t
 
 Today, the core library has a method (both the `Table` and `TableView` classes) named `to_JSON` which can generate a JSON string representation. These methods are probably not useful in the general cases, as properties of a `RLMObject` will not have a one-to-one mapping properties names and JSON keys.
 
-3rd party frameworks like [Mantle](https://github.com/Mantle/Mantle) and [Overcoat](https://github.com/gonzalezreal/Overcoat) solve the mapping problem by letting the user implement a mapping class.
+3rd party frameworks like [Mantle](https://github.com/Mantle/Mantle) and [Overcoat](https://github.com/gonzalezreal/Overcoat) solve the mapping problem by letting the user implement a mapping protocol (see https://github.com/Mantle/Mantle/blob/master/Mantle/MTLJSONAdapter.h for Mantle).
 
 Instead of depending on 3rd party frameworks we should support the user in declaring a bijective mapping between property names and JSON keys. The mapping should not have to be a perfect bijective mapping. Within the new object store (`RLMObject`) it is possible to mark properties as transient by implementing the `ignoreProperties` selector.
 
