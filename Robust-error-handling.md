@@ -10,7 +10,7 @@ The "out of memory" error is a special case. It is reported by the core library 
 
 Since exceptions are used for debugging in Cocoa, they should provide a reasonable amount of information about the error that occurred, to make it as easy as possible for the application developer to identify the problem.
 
-It might be useful for developers of the language binding to be able to disable the error handling temporarily, for example to measure how expensive it is.
+It might be useful for developers of the language binding to be able to temporarily disable the code that checks for avoidable errors, for example to measure how expensive it is.
 
 ## Exceptions 
 
