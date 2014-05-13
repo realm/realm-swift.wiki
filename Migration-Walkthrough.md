@@ -1,4 +1,5 @@
-### Table of Contents  
+### Table of Contents 
+
 [Initiating migration](#initiating)<br>
 [New properties and methods on RLMRealm](#new_properties)<br>
 [RLMMigration Protocol](#migration_protocol)<br>
