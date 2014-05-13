@@ -20,4 +20,55 @@ Today, the core library has a method (both the `Table` and `TableView` classes) 
 
 Instead of depending on 3rd party frameworks we should support the user in declaring a bijective mapping between property names and JSON keys. The mapping should not have to be a perfect bijective mapping. Within the new object store (`RLMObject`) it is possible to mark properties as transient by implementing the `ignoreProperties` selector.
 
-The user/app developer can craft the mapping by implementing a protocol. The name `RLMJSONSerialization` reminds of the name used by Mantle than app developers can easily begin to use it. Moreover, Mantle lets the user implement the selectors `JSONKeyPathByPropertyKeys` (mapping from property names to JSON keys) and `JSONTransformerForKey` (non-standard serialisation of an object's property values). 
+The user/app developer can craft the mapping by implementing a protocol. The name `RLMJSONSerialization` reminds of the name used by Mantle than app developers can easily begin to use it. Moreover, Mantle lets the user implement the selectors `JSONKeyPathByPropertyKeys` (mapping from property names to JSON keys) and `JSONTransformerForKey` (non-standard serialisation of an object's property values).
+
+## Example
+
+Let's look at an example on objects which are added from a backend server. The backend server can provide data about users in JSON:
+
+    { 'first_name' : 'Joe',
+      'last_name'  : 'Smith',
+      'shoe_size'  : 42
+    }
+
+First we declare a class for our objects:
+
+    @interface Person : RLMObject <RLMJSONSerializing>
+    @property (nonatomic, copy) NSString *firstName;
+    @property (nonatomic, copy) NSString *lastName;
+    @property (nonatomic, copy) NSNumber *shoeSize;
+    @end
+ 
+And we must implement selector to translate JSON keys to property names:
+
+   @implementation Person
+
+    + (NSDictionary *)JSONKeyPathsByPropertyKey {
+        return @{
+          "firstName": "first_name",
+          "lastName" : "last_name",
+          "shoeSize" : "shoe_size"
+       }
+    }
+
+  @end
+
+The usage of the `Person` class is:
+
+    NSString *response = [NSURLConnection sendSynchronousRequest ...]; // get a JSON response from the backend server
+    RLMRealm *realm = [RLMRealm defaultRealm];
+    Person *user = (Person *)[[Person alloc] initInRealm:realm withJSONString:response];
+
+New users (instances of `Person`) can be created and send to the backend server (we should probably provide it on `RLMArray` level too): 
+
+    RLMRealm *realm = [RLMRealm defaultRealm];
+    RLMArray *users = [realm objectsWhere: ...];
+    for (RLMObject user in users) { 
+        NSMutableURLRequest *request = [NSURLRequest requestWithURL: ... ];
+        request.HTTPMethod = @"POST";
+        [request setValue:@"application/xml; charset=utf-8" forHTTPHeaderField:@"Content-Type"];
+        NSString *stringData = [user asJSONString];
+        NSData *requestBodyData = [stringData dataUsingEncoding:NSUTF8StringEncoding];
+        request.HTTPBody = requestBodyData;
+        NSURLConnection *conn = [[NSURLConnection alloc] initWithRequest:request delegate:self];
+    }
