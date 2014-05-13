@@ -123,7 +123,7 @@ A delegate class must implement this in order to support migration. The class im
 @end
 ```
 <br>
-#### Implementing <RLMMigration>
+#### Implementing RLMMigration Protocol
 [WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`. Version switching is handled at the Model level.
 ```objc
 /////////////////////////
