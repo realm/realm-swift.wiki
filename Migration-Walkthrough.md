@@ -80,7 +80,7 @@ There will be a new property and method added to RLMRealm in order for Migration
 }
 ```
 <br>
-Here is the `RLMMigration` protocol that an RLMObject subclass must implement in order to support migration.
+Here is the `RLMMigration` protocol that a delegate class must implement in order to support migration.
 ``` objc
 //////////////////
 // RLMMigration.h
