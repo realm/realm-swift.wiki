@@ -1,5 +1,4 @@
 ### Table of Contents 
-
 [Initiating migration](#initiating)<br>
 [New properties and methods on RLMRealm](#new_properties)<br>
 [RLMMigration Protocol](#migration_protocol)<br>
@@ -9,6 +8,7 @@
 <br>
 <a name="initiating"/>
 #### Initiating migration
+
 The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:withMigration:` is called
 ``` objc
 //////////////////
