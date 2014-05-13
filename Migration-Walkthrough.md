@@ -98,7 +98,7 @@ A delegate class must implement this in order to support migration. The class im
 
  @return            A new migrated object that will be used to update the row.
  */
-- (RLMObject *)migrateObject:(NSDictionary *)oldObjectValues objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion;
+- (RLMObject *)migrateValues:(NSDictionary *)oldObjectValues objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion;
 
 /**
  This method is to allow the developer to add additonal migration logic that is dependent on
