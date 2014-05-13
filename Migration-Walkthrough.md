@@ -52,7 +52,12 @@ There will be a new property and method added to RLMRealm in order for Migration
 // RLMRealm.mm
 //////////////////
 
-- (void)ensureSchemaVersion:(NSInteger)schemaVersion withMigration:(id<RLMMigration>)migration
++ (void)ensureSchemaVersionForDefaultRealm:(NSInteger)schemaVersion withMigration:(id<RLMMigration>)migration
+{
+	[RLMRealm ensureSchemaVersion:schemaVersion realmPath:defaultRealmFileName withMigration:migration];
+}
+
++ (void)ensureSchemaVersion:(NSInteger)schemaVersion realmPath:(NSString *)realmPath withMigration:(id<RLMMigration>)migration
 {
 	if (schemaVersion == self.schemaVersion) {
 		return;
@@ -63,32 +68,7 @@ There will be a new property and method added to RLMRealm in order for Migration
                                      userInfo:nil];
 	}
 
-	if (migration) {
-		if ([migration respondsToSelector:@selector(realm:migrateObject:objectClass:fromVersion:)]) {
-			for (NSUInteger i = 0; i < self.tableCount; i++) {
-				NSString *tableName = [self nameOfTableWithIndex:i];
-				RLMTable *table = [self tableWithName:tableName];
-		
-				for (NSUInteger j = 0; j < table.rowCount; j++) {
-					id object = [table rowAtIndex:j]; // Not sure if this will return the old object with old properties.
-					RLMObject *migratedObject = [migration migrateObject:object objectClass:[object class] fromVersion:self.schemaVersion];
-					[table updateObject:migratedObject atIndex:j];
-				}
-			}
-	
-		}
-
-		if ([migration respondsToSelector:@selector(realm:willEndMigrationFromVersion:)]) {
-			[migration realm:self willEndMigrationFromVersion:self.schemaVersion];
-		}
-
-		self.schemaVersion = schemaVersion;
-	}
-	else {
-		@throw [NSException exceptionWithName:@"realm:undefined_migration" 
-									   reason:@"No migration specified for schema version mismatch"
-                                     userInfo:nil];
-	}
+	// TODO: Implement me to call RLMMigration Protocol methods
 }
 ```
 <br>
