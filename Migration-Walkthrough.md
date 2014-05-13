@@ -136,7 +136,7 @@ A delegate class must implement this in order to support migration. The class im
 /////////////////////////
 @implementation MyMigrationDelegate
 
-- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion
+- (RLMObject *)migrateValues:(NSDictionary *)oldObjectValues objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion
 {
 	RLMObject *object;
 
