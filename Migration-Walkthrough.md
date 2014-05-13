@@ -17,12 +17,12 @@ The migration process begins at `application:didFinishLaunchingWithOptions:` whe
 static NSString * const kCustomRealmPath = @"foo.realm"; 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{	
-	// Use Case #1
-	[RLMRealm ensureSchemaVersionForDefaultRealm:3 withMigration:[MyMigrationDelegate new]];
+{   
+    // Use Case #1
+    [RLMRealm ensureSchemaVersionForDefaultRealm:3 withMigration:[MyMigrationDelegate new]];
 
-	// Use Case #2: Custom Realm
-	// [RLMRealm ensureSchemaVersion:124123 realmPath:kCustomRealmPath withMigration:[MyMigrationDelegate new]];
+    // Use Case #2: Custom Realm
+    // [RLMRealm ensureSchemaVersion:124123 realmPath:kCustomRealmPath withMigration:[MyMigrationDelegate new]];
 }
 ```
 <br>
@@ -60,22 +60,23 @@ There will be a new property and method added to RLMRealm in order for Migration
 
 + (void)ensureSchemaVersionForDefaultRealm:(NSInteger)schemaVersion withMigration:(id<RLMMigration>)migration
 {
-	[RLMRealm ensureSchemaVersion:schemaVersion realmPath:defaultRealmFileName withMigration:migration];
+    [RLMRealm ensureSchemaVersion:schemaVersion realmPath:defaultRealmFileName withMigration:migration];
 }
 
 + (void)ensureSchemaVersion:(NSInteger)schemaVersion realmPath:(NSString *)realmPath withMigration:(id<RLMMigration>)migration
 {
-	if (schemaVersion == self.schemaVersion) {
-		return;
-	}
-	else if (schemaVersion < self.schemaVersion) {
-		@throw [NSException exceptionWithName:@"realm:invalid_version" 
-									   reason:@"The schemaVersion to ensure is less than the current Realm's schemaVersion"
+    if (schemaVersion == self.schemaVersion) {
+        return;
+    }
+    else if (schemaVersion < self.schemaVersion) {
+        @throw [NSException exceptionWithName:@"realm:invalid_version" 
+                                       reason:@"The schemaVersion to ensure is less than the current Realm's schemaVersion"
                                      userInfo:nil];
-	}
+    }
 
-	// TODO: Implement me to call RLMMigration Protocol methods
+    // TODO: Implement me to call RLMMigration Protocol methods
 }
+
 ```
 <br>
 <a name="migration_protocol"/>
@@ -92,12 +93,12 @@ A delegate class must implement this in order to support migration. The class im
  Implement this method to perform per-object migrations.
 
  @param oldObject   The old version of the object to migrate.
- @param oldVersion  The object class to create.
+ @param objectClass  The object class to create.
  @param fromVersion The version of the old object to migrate.
 
  @return            A new migrated object that will be used to update the row.
  */
-- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion;
+- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion;
 
 /**
  This method is to allow the developer to add additonal migration logic that is dependent on
@@ -135,14 +136,23 @@ A delegate class must implement this in order to support migration. The class im
 /////////////////////////
 @implementation MyMigrationDelegate
 
-- (RLMObject *)realm:(RLMRealm *)realm migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion
+- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion
 {
+	RLMObject *object;
 
+	if (objectClass == [Person class]) {
+		object = [Person migratedObject:oldObject fromVersion:oldVersion];
+	}
+	else if (objectClass == [Dog class]) {
+		object = [Dog migratedObject:oldObject fromVersion:oldVersion];
+	}
+
+	return object;
 }
 
 - (void)realm:(RLMRealm *)realm willEndMigrationFromVersion:(NSUInteger)fromVersion
 {
-
+	// Perform operations on realm. Operations performed here ensure the schema is the latest version.
 }
 
 @end
@@ -160,6 +170,8 @@ A delegate class must implement this in order to support migration. The class im
 @property NSDate   *dob;
 @property RLMArray<Dog> dogs;
 
++ (Person *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion;
+
 @end
 ```
 
@@ -169,6 +181,39 @@ A delegate class must implement this in order to support migration. The class im
 //////////////////
 
 @implementation Person
+
++ (Person *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion
+{
+	Person *person = [[Person alloc] init];
+
+	if (fromVersion == 1) {
+		// Version 1 Model
+		// @property NSString *firstName;
+		// @property NSString *lastName;
+		// @property NSDate   *dob;
+		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+		person.fullName = fullName;
+		person.dob = oldObject[@"dob"];
+		person.dogs = nil;
+	}
+	else if (fromVersion == 2) {
+		// Version 1 Model
+		// @property NSString *firstName;
+		// @property NSString *lastName;
+		// @property NSDate   *dob;
+		// @property RLMArray<Dog> *dogs;
+
+		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+		person.fullName = fullName;
+		person.dob = oldObject[@"dob"];
+		person.dogs = oldObject[@"dogs"]; // Not sure if this will even work either since it's an RLMArray<Dog>
+
+		// This should not work if the above doesn't work
+		person.dogs[0].name = [NSString stringWithFormat:@"%@-%@", fullName, person.dogs[0].name];
+	}
+
+	return person;
+}
 
 @end
 ```
@@ -184,7 +229,7 @@ A delegate class must implement this in order to support migration. The class im
 @property NSString *name;
 @property Person   *human;
 
-@end
++ (Dog *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion;
 ```
 
 ``` objc
@@ -194,5 +239,10 @@ A delegate class must implement this in order to support migration. The class im
 
 @implementation Dog
 
++ (Dog *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion
+{
+	// ...
+}
+
 @end
-```
+``
