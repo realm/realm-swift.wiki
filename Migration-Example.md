@@ -63,7 +63,7 @@ When a non-matching version is detected, then we check if the object implements 
 ```
 <br>
 <br>
-Here is the `RLMMigration` protocol that an object must implement in order to support migration.
+Here is the `RLMMigration` protocol that an RLMObject subclass must implement in order to support migration.
 ``` objc
 //////////////////
 // RLMMigration.h
