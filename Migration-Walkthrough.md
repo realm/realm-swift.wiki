@@ -120,7 +120,7 @@ Here is the `RLMMigration` protocol that a delegate class must implement in orde
 @end
 ```
 <br>
-[WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`.
+[WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`. Version switching is handled at the Model level.
 ```objc
 /////////////////////////
 // MyMigrationDelegate.h
@@ -146,6 +146,8 @@ Here is the `RLMMigration` protocol that a delegate class must implement in orde
 
 @end
 ```
+<br>
+####### Person
 ``` objc
 //////////////////
 // Person.h
