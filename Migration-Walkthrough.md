@@ -197,7 +197,7 @@ A delegate class must implement this in order to support migration. The class im
 		person.dogs = nil;
 	}
 	else if (fromVersion == 2) {
-		// Version 1 Model
+		// Version 2 Model
 		// @property NSString *firstName;
 		// @property NSString *lastName;
 		// @property NSDate   *dob;
