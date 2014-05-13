@@ -19,10 +19,10 @@ static NSString * const kCustomRealmPath = @"foo.realm";
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {	
 	// Use Case #1
-	[[RLMRealm defaultRealm] ensureSchemaVersion:3 withMigration:[MyMigrationDelegate new]];
+	[RLMRealm ensureSchemaVersionForDefaultRealm:3 withMigration:[MyMigrationDelegate new]];
 
 	// Use Case #2: Custom Realm
-	// [[RLMRealm realmWithPath:kCustomRealmPath] ensureSchemaVersion:7328];
+	// [RLMRealm ensureSchemaVersion:124123 realmPath:kCustomRealmPath withMigration:[MyMigrationDelegate new]];
 }
 ```
 <br>
