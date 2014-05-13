@@ -43,31 +43,24 @@ When a non-matching version is detected, then we check if the object implements 
 
 - (void)ensureSchemaVersion:(NSInteger)version
 {
-	// Psuedo Code for initiating migration through ensuring schema version
-	// for each table in realm
-		// for each object in table
-			// if ([object respondsToSelector:@selector(migrateOldObjectFromVersion:)] && [object respondsToSelector:@selector(version)])
-				// while object != version
-					// object = [object migrateOldObjectFromVersion:object.version]
-			// else
-				// throw migration exception. migration protocol not implemented for class.
+	if (version == self.version) {
+		return;
+	}
+	else if (version < self.version) {
+		@throw [NSException exceptionWithName:@"realm:invalid_version" 
+										   	   reason:@"The version to ensure is less than the current Realm's version"
+                                         	 userInfo:nil];
+	}
 
 	for (NSUInteger i = 0; i < self.tableCount; i++) {
 		NSString *tableName = [self nameOfTableWithIndex:i];
 		RLMTable *table = [self tableWithName:tableName];
 		
-		for (RLMObject *object in table) {
-			if ([object respondsToSelector:@selector(migrateOldObjectFromVersion:)] && [object respondsToSelector:@selector(version)]) {
-				while (object.version != version) {
-					NSUInteger previousVersion = object.version;
-					object = [object migrateOldObjectFromVersion:object.version];
-					
-					if (object.version == previousVersion) {
-						@throw [NSException exceptionWithName:@"realm:migration_version_not_specified" 
-										   			   reason:@"Migrated object did not update version")]
-                                         			 userInfo:nil];
-					}
-				}
+		for (NSUInteger j = 0; j < table.rowCount; j++) {
+			RLMObject *object = [table rowAtIndex:j];
+			if ([object respondsToSelector:@selector(migrateOldObjectFromVersion:)]) {
+				RLMObject *migratedObject = [object migrateOldObjectFromVersion:self.version];
+				[table updateRow:migratedObject atIndex:j];
 			}
 			else {
 				@throw [NSException exceptionWithName:@"realm:undefined_migration" 
@@ -76,6 +69,8 @@ When a non-matching version is detected, then we check if the object implements 
 			}
 		}
 	}
+
+	self.version = version;
 }
 ```
 <br>
