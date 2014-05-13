@@ -89,13 +89,26 @@ Here is the `RLMMigration` protocol that an RLMObject subclass must implement in
 
 @optional
 /**
- Implement this method to perform per-object migrations. 
+ Implement this method to perform per-object migrations.
  
- @param fromVersion  	The version of the old object to migrate.
+ @param realm       The realm performing migration
+ @param oldObject   The old version of the object to migrate.
+ @param oldVersion  The object class to create.
+ @param fromVersion The version of the old object to migrate.
  
- @return            	A new migrated object.
+ @return            A new migrated object that will be used to update the row.
  */
-- (RLMObject *)migrateOldObjectFromVersion:(NSUInteger)fromVersion;
+- (RLMObject *)realm:(RLMRealm *)realm migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion;
+
+/**
+ This method is to allow the developer to add additonal migration logic that is dependent on
+ having all objects updated to their latest models. This is where a user could add, delete,
+ and link objects through queries.
+
+ @param realm       The realm performing migration
+ @param fromVersion The version of the old object to migrate.
+*/
+- (void)realm:(RLMRealm *)realm willEndMigrationFromVersion:(NSUInteger)fromVersion;
 
 /**
  Implement this method when renaming properties to avoid enumerating all properties.
