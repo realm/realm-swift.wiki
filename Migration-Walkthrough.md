@@ -16,7 +16,6 @@ static NSString * const kCustomRealmPath = @"foo.realm";
 }
 ```
 <br>
-<br>
 Here is the implementation for `ensureSchemaVersion:` in RLMRealm.mm. The following code iterates through every `RLMObject` in every `RLMTable` on a given `RLMRealm` to ensure that each object conforms to `version`. 
 When a non-matching version is detected, then we check if the object implements the `RLMMigration` protocol. If the object does, then we perform the migration specified in the protocol.  (Note: This method currently does not support the renamedProperties method in `RLMMigration` protocol.)
 ``` objc
@@ -62,7 +61,6 @@ When a non-matching version is detected, then we check if the object implements 
 }
 ```
 <br>
-<br>
 Here is the `RLMMigration` protocol that an RLMObject subclass must implement in order to support migration.
 ``` objc
 //////////////////
@@ -92,7 +90,6 @@ Here is the `RLMMigration` protocol that an RLMObject subclass must implement in
 
 @end
 ```
-<br>
 <br>
 Here is a `Person` class implementing the `RLMMigration` protocol to support 3 version migrations
 ``` objc
