@@ -157,11 +157,11 @@ A delegate class must implement this in order to support migration. The class im
 // Person.h
 //////////////////
 
-@interface Person : RLMObject <RLMMigration>
+@interface Person : RLMObject
 
-// Version 3
 @property NSString *fullName;
 @property NSDate   *dob;
+@property RLMArray<Dog> dogs;
 
 @end
 ```
@@ -172,6 +172,30 @@ A delegate class must implement this in order to support migration. The class im
 //////////////////
 
 @implementation Person
+
+@end
+```
+<br>
+##### Dog
+``` objc
+//////////////////
+// Dog.h
+//////////////////
+
+@interface Dog : RLMObject
+
+@property NSString *name;
+@property Person   *human;
+
+@end
+```
+
+``` objc
+//////////////////
+// Dog.m
+//////////////////
+
+@implementation Dog
 
 @end
 ```
