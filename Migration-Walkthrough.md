@@ -34,8 +34,7 @@ There will be a new property and method added to RLMRealm in order for Migration
 - (void)ensureSchemaVersion:(NSInteger)version;
 ```
 <br>
-[WIP] Here is the implementation for `ensureSchemaVersion:` in RLMRealm.mm. The following code iterates through every `RLMObject` in every `RLMTable` on a given `RLMRealm` to ensure that each object conforms to `version`. 
-When a non-matching version is detected, then we check if the object implements the `RLMMigration` protocol. If the object does, then we perform the migration specified in the protocol.  (Note: This method currently does not support the renamedProperties method in `RLMMigration` protocol.)
+[WIP] Here is the implementation for `ensureSchemaVersion:` in RLMRealm.mm. The following code iterates through every `RLMObject` in every `RLMTable` on a given `RLMRealm` to ensure that each object conforms to `version`. (Note: This method currently does not support the renamedProperties method in `RLMMigration` protocol.)
 ``` objc
 //////////////////
 // RLMRealm.mm
