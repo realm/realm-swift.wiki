@@ -76,7 +76,6 @@ There will be a new property and method added to RLMRealm in order for Migration
 
     // TODO: Implement me to call RLMMigration Protocol methods
 }
-
 ```
 <br>
 <a name="migration_protocol"/>
@@ -141,10 +140,10 @@ A delegate class must implement this in order to support migration. The class im
 	RLMObject *object;
 
 	if (objectClass == [Person class]) {
-		object = [Person migratedObject:oldObject fromVersion:oldVersion];
+		object = [Person migrateValues:oldObjectValues fromVersion:oldVersion];
 	}
 	else if (objectClass == [Dog class]) {
-		object = [Dog migratedObject:oldObject fromVersion:oldVersion];
+		object = [Dog migrateValues:oldObjectValues fromVersion:oldVersion];
 	}
 
 	return object;
@@ -170,7 +169,7 @@ A delegate class must implement this in order to support migration. The class im
 @property NSDate   *dob;
 @property RLMArray<Dog> dogs;
 
-+ (Person *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion;
++ (Person *)migrateValues:(NSDictionary *)oldObjectValues fromVersion:(NSUInteger)fromVersion;
 
 @end
 ```
@@ -182,7 +181,7 @@ A delegate class must implement this in order to support migration. The class im
 
 @implementation Person
 
-+ (Person *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion
++ (Person *)migrateValues:(NSDictionary *)oldObjectValues fromVersion:(NSUInteger)fromVersion
 {
 	Person *person = [[Person alloc] init];
 
@@ -191,25 +190,22 @@ A delegate class must implement this in order to support migration. The class im
 		// @property NSString *firstName;
 		// @property NSString *lastName;
 		// @property NSDate   *dob;
-		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObjectValues[@"firstName"], oldObjectValues[@"lastName"]];
 		person.fullName = fullName;
-		person.dob = oldObject[@"dob"];
+		person.dob = oldObjectValues[@"dob"];
 		person.dogs = nil;
 	}
 	else if (fromVersion == 2) {
-		// Version 2 Model
+		// Version 1 Model
 		// @property NSString *firstName;
 		// @property NSString *lastName;
 		// @property NSDate   *dob;
 		// @property RLMArray<Dog> *dogs;
 
-		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+		NSString *fullName = [NSString stringWithFormat:@"%@ %@", oldObjectValues[@"firstName"], oldObjectValues[@"lastName"]];
 		person.fullName = fullName;
-		person.dob = oldObject[@"dob"];
-		person.dogs = oldObject[@"dogs"]; // Not sure if this will even work either since it's an RLMArray<Dog>
-
-		// This should not work if the above doesn't work
-		person.dogs[0].name = [NSString stringWithFormat:@"%@-%@", fullName, person.dogs[0].name];
+		person.dob = oldObjectValues[@"dob"];
+		person.dogs = oldObjectValues[@"dogs"];
 	}
 
 	return person;
@@ -229,7 +225,9 @@ A delegate class must implement this in order to support migration. The class im
 @property NSString *name;
 @property Person   *human;
 
-+ (Dog *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion;
++ (Dog *)migrateValues:(RLMObject *)oldObjectValues fromVersion:(NSUInteger)fromVersion;
+
+@end
 ```
 
 ``` objc
@@ -239,7 +237,7 @@ A delegate class must implement this in order to support migration. The class im
 
 @implementation Dog
 
-+ (Dog *)migratedObject:(RLMObject *)oldObject fromVersion:(NSUInteger)fromVersion
++ (Dog *)migratedValues:(RLMObject *)oldObjectValues fromVersion:(NSUInteger)fromVersion
 {
 	// ...
 }
