@@ -8,7 +8,6 @@
 <br>
 <a name="initiating"/>
 #### Initiating migration
-
 The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:withMigration:` is called
 ``` objc
 //////////////////
