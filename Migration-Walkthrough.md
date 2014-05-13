@@ -40,36 +40,43 @@ There will be a new property and method added to RLMRealm in order for Migration
 // RLMRealm.mm
 //////////////////
 
-- (void)ensureSchemaVersion:(NSInteger)version
+- (void)ensureSchemaVersion:(NSInteger)schemaVersion withMigration:(id<RLMMigration>)migration
 {
-	if (version == self.version) {
+	if (schemaVersion == self.schemaVersion) {
 		return;
 	}
-	else if (version < self.version) {
+	else if (schemaVersion < self.schemaVersion) {
 		@throw [NSException exceptionWithName:@"realm:invalid_version" 
-									   reason:@"The version to ensure is less than the current Realm's version"
+									   reason:@"The schemaVersion to ensure is less than the current Realm's schemaVersion"
                                      userInfo:nil];
 	}
 
-	for (NSUInteger i = 0; i < self.tableCount; i++) {
-		NSString *tableName = [self nameOfTableWithIndex:i];
-		RLMTable *table = [self tableWithName:tableName];
+	if (migration) {
+		if ([migration respondsToSelector:@selector(realm:migrateObject:objectClass:fromVersion:)]) {
+			for (NSUInteger i = 0; i < self.tableCount; i++) {
+				NSString *tableName = [self nameOfTableWithIndex:i];
+				RLMTable *table = [self tableWithName:tableName];
 		
-		for (NSUInteger j = 0; j < table.rowCount; j++) {
-			RLMObject *object = [table rowAtIndex:j];
-			if ([object respondsToSelector:@selector(migrateOldObjectFromVersion:)]) {
-				RLMObject *migratedObject = [object migrateOldObjectFromVersion:self.version];
-				[table updateRow:migratedObject atIndex:j];
+				for (NSUInteger j = 0; j < table.rowCount; j++) {
+					id object = [table rowAtIndex:j]; // Not sure if this will return the old object with old properties.
+					RLMObject *migratedObject = [migration migrateObject:object objectClass:[object class] fromVersion:self.schemaVersion];
+					[table updateObject:migratedObject atIndex:j];
+				}
 			}
-			else {
-				@throw [NSException exceptionWithName:@"realm:undefined_migration" 
-										   	   reason:[NSString stringWithFormat:@"Migration protocol not implemented for class %@", NSStringFromClass([object class])]
-                                         	 userInfo:nil];
-			}
+	
 		}
-	}
 
-	self.version = version;
+		if ([migration respondsToSelector:@selector(realm:willEndMigrationFromVersion:)]) {
+			[migration realm:self willEndMigrationFromVersion:self.schemaVersion];
+		}
+
+		self.schemaVersion = schemaVersion;
+	}
+	else {
+		@throw [NSException exceptionWithName:@"realm:undefined_migration" 
+									   reason:@"No migration specified for schema version mismatch"
+                                     userInfo:nil];
+	}
 }
 ```
 <br>
