@@ -81,9 +81,6 @@ Here is the `RLMMigration` protocol that an RLMObject subclass must implement in
 @protocol RLMMigration <NSObject>
 
 @optional
-
-@property (nonatomic, assign) version;
-
 /**
  Implement this method to perform per-object migrations. 
  
