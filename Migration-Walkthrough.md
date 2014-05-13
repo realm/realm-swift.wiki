@@ -1,5 +1,5 @@
-###### AppDelegate
-The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:` is called
+#### Initiating migration
+The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:withMigration:` is called
 ``` objc
 //////////////////
 // AppDelegate.m
@@ -17,7 +17,7 @@ static NSString * const kCustomRealmPath = @"foo.realm";
 }
 ```
 <br>
-###### RLMRealm
+#### New properties and methods on RLMRealm
 There will be a new property and method added to RLMRealm in order for Migrations to work as proposed.
 ``` objc
 //////////////////
@@ -82,8 +82,8 @@ There will be a new property and method added to RLMRealm in order for Migration
 }
 ```
 <br>
-###### RLMMigration
-Here is the `RLMMigration` protocol that a delegate class must implement in order to support migration.
+#### RLMMigration Protocol
+A delegate class must implement this in order to support migration. The class implementing this protocol is passed into RLMRealm's `ensureSchemaVersion:withMigration:` method.
 ``` objc
 //////////////////
 // RLMMigration.h
@@ -123,7 +123,7 @@ Here is the `RLMMigration` protocol that a delegate class must implement in orde
 @end
 ```
 <br>
-###### MyMigrationDelegate
+#### Implementing <RLMMigration>
 [WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`. Version switching is handled at the Model level.
 ```objc
 /////////////////////////
@@ -151,7 +151,7 @@ Here is the `RLMMigration` protocol that a delegate class must implement in orde
 @end
 ```
 <br>
-###### Person
+#### Person
 ``` objc
 //////////////////
 // Person.h
