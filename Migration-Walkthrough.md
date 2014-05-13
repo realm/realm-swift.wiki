@@ -148,7 +148,7 @@ Here is a `Person` class implementing the `RLMMigration` protocol to support 3 v
 			break;
 		}
 		case 3: { 
-			// This technically won't get called depending on implementation
+			// This technically won't get called depending on implementation of ensureSchemaVersion:
 			// Version 3
 			// @property NSString *fullName;
 			// @property NSDate   *dob;
