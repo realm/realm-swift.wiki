@@ -120,7 +120,32 @@ Here is the `RLMMigration` protocol that an RLMObject subclass must implement in
 @end
 ```
 <br>
-[WIP] Here is a `Person` class implementing the `RLMMigration` protocol to support 3 version migrations
+[WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`.
+```objc
+/////////////////////////
+// MyMigrationDelegate.h
+/////////////////////////
+@interface MyMigrationDelegate : NSObject <RLMMigration>
+
+@end
+
+/////////////////////////
+// MyMigrationDelegate.m
+/////////////////////////
+@implementation MyMigrationDelegate
+
+- (RLMObject *)realm:(RLMRealm *)realm migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion
+{
+
+}
+
+- (void)realm:(RLMRealm *)realm willEndMigrationFromVersion:(NSUInteger)fromVersion
+{
+
+}
+
+@end
+```
 ``` objc
 //////////////////
 // Person.h
