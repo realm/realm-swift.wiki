@@ -92,13 +92,13 @@ A delegate class must implement this in order to support migration. The class im
 /**
  Implement this method to perform per-object migrations.
 
- @param oldObject   The old version of the object to migrate.
- @param objectClass  The object class to create.
- @param fromVersion The version of the old object to migrate.
+ @param oldObjectValues   	The old version values of an object as an NSDictionary to migrate.
+ @param objectClass  		The object class to create.
+ @param fromVersion 		The version of the old object to migrate.
 
  @return            A new migrated object that will be used to update the row.
  */
-- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion;
+- (RLMObject *)migrateObject:(NSDictionary *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)fromVersion;
 
 /**
  This method is to allow the developer to add additonal migration logic that is dependent on
