@@ -1,3 +1,10 @@
+##### Table of Contents  
+[Initiating migration](#initiating)
+[New properties and methods on RLMRealm](#new_properties)
+[RLMMigration Protocol](#migration_protocol)
+[Implementing RLMMigration Protocol](#implementing_protocol)
+
+<a name="initiating"/>
 #### Initiating migration
 The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:withMigration:` is called
 ``` objc
@@ -17,6 +24,7 @@ static NSString * const kCustomRealmPath = @"foo.realm";
 }
 ```
 <br>
+<a name="new_properties"/>
 #### New properties and methods on RLMRealm
 There will be a new property and method added to RLMRealm in order for Migrations to work as proposed.
 ``` objc
@@ -82,6 +90,7 @@ There will be a new property and method added to RLMRealm in order for Migration
 }
 ```
 <br>
+<a name="migration_protocol"/>
 #### RLMMigration Protocol
 A delegate class must implement this in order to support migration. The class implementing this protocol is passed into RLMRealm's `ensureSchemaVersion:withMigration:` method.
 ``` objc
@@ -123,6 +132,7 @@ A delegate class must implement this in order to support migration. The class im
 @end
 ```
 <br>
+<a name="implementing_protocol"/>
 #### Implementing RLMMigration Protocol
 [WIP] Here is a class implementing the `RLMMigration` protocol to support version migrations on `Person` and `Dog`. Version switching is handled at the Model level.
 ```objc
