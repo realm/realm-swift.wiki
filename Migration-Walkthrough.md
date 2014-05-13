@@ -47,8 +47,8 @@ There will be a new property and method added to RLMRealm in order for Migration
 	}
 	else if (version < self.version) {
 		@throw [NSException exceptionWithName:@"realm:invalid_version" 
-										   	   reason:@"The version to ensure is less than the current Realm's version"
-                                         	 userInfo:nil];
+									   reason:@"The version to ensure is less than the current Realm's version"
+                                     userInfo:nil];
 	}
 
 	for (NSUInteger i = 0; i < self.tableCount; i++) {
