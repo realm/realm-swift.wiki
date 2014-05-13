@@ -90,15 +90,14 @@ A delegate class must implement this in order to support migration. The class im
 @optional
 /**
  Implement this method to perform per-object migrations.
- 
- @param realm       The realm performing migration
+
  @param oldObject   The old version of the object to migrate.
  @param oldVersion  The object class to create.
  @param fromVersion The version of the old object to migrate.
- 
+
  @return            A new migrated object that will be used to update the row.
  */
-- (RLMObject *)realm:(RLMRealm *)realm migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion;
+- (RLMObject *)migrateObject:(RLMObject *)oldObject objectClass:(Class)objectClass fromVersion:(NSUInteger)oldVersion;
 
 /**
  This method is to allow the developer to add additonal migration logic that is dependent on
@@ -112,7 +111,7 @@ A delegate class must implement this in order to support migration. The class im
 
 /**
  Implement this method when renaming properties to avoid enumerating all properties.
- 
+
  @return    A dictionary mapping old property names to new property names.
  */
 - (NSDictionary *)renamedProperties;
