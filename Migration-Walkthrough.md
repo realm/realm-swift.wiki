@@ -28,10 +28,10 @@ There will be a new property and method added to RLMRealm in order for Migration
 @property (nonatomic, assign, readonly) NSUInteger schemaVersion;
 
 /**
- `RLMRealm` instance will compare `version` passed to version in hidden `RLMTable`. If versions do not
+ `RLMRealm` instance will compare `schemaVersion` passed to version in hidden `RLMTable`. If versions do not
  match, then `migration` is called to perform migration.
 */
-- (void)ensureSchemaVersion:(NSInteger)version withMigration:(id<RLMMigration>)migration;
+- (void)ensureSchemaVersion:(NSInteger)schemaVersion withMigration:(id<RLMMigration>)migration;
 ```
 <br>
 [WIP] Here is the implementation draft for `ensureSchemaVersion:withMigration:` in RLMRealm.mm. The following code iterates through every `RLMObject` in every `RLMTable` on a given `RLMRealm` to ensure that each object conforms to `schemaVersion`. (Note: This method currently does not support the renamedProperties method in `RLMMigration` protocol.)
