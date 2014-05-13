@@ -91,7 +91,7 @@ Here is the `RLMMigration` protocol that an RLMObject subclass must implement in
 @end
 ```
 <br>
-Here is a `Person` class implementing the `RLMMigration` protocol to support 3 version migrations
+[WIP] Here is a `Person` class implementing the `RLMMigration` protocol to support 3 version migrations
 ``` objc
 //////////////////
 // Person.h
