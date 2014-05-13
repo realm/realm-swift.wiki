@@ -4,6 +4,8 @@
 [RLMMigration Protocol](#migration_protocol)<br>
 [Implementing RLMMigration Protocol](#implementing_protocol)
 <br>
+<br>
+<br>
 <a name="initiating"/>
 #### Initiating migration
 The migration process begins at `application:didFinishLaunchingWithOptions:` when `ensureSchemaVersion:withMigration:` is called
