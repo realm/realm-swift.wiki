@@ -15,9 +15,10 @@ static NSString * const kCustomRealmPath = @"foo.realm";
 	// [[RLMRealm realmWithPath:kCustomRealmPath] ensureSchemaVersion:7328];
 }
 ```
-
+<br>
+<br>
 Here is the implementation for `ensureSchemaVersion:` in RLMRealm.mm. The following code iterates through every `RLMObject` in every `RLMTable` on a given `RLMRealm` to ensure that each object conforms to `version`. 
-When a non-matching version is detected, then we check if the object implements the `RLMMigration` protocol. If the object does, then we perform the migration specified in the protocol.  
+When a non-matching version is detected, then we check if the object implements the `RLMMigration` protocol. If the object does, then we perform the migration specified in the protocol.  (Note: This method currently does not support the renamedProperties method in `RLMMigration` protocol.)
 ``` objc
 //////////////////
 // RLMRealm.mm
@@ -60,7 +61,8 @@ When a non-matching version is detected, then we check if the object implements 
 	}
 }
 ```
-
+<br>
+<br>
 Here is the `RLMMigration` protocol that an object must implement in order to support migration.
 ``` objc
 //////////////////
@@ -87,6 +89,85 @@ Here is the `RLMMigration` protocol that an object must implement in order to su
  @return    A dictionary mapping old property names to new property names.
  */
 - (NSDictionary *)renamedProperties;
+
+@end
+```
+<br>
+<br>
+Here is a `Person` class implementing the `RLMMigration` protocol to support 3 version migrations
+``` objc
+//////////////////
+// Person.h
+//////////////////
+
+@interface Person : RLMObject <RLMMigration>
+
+// Version 3
+@property NSString *fullName;
+@property NSDate   *dob;
+
+@end
+```
+
+``` objc
+//////////////////
+// Person.m
+//////////////////
+
+@implementation Person
+
+- (RLMObject *)migrateOldObjectFromVersion:(NSUInteger)fromVersion
+{
+	RLMObject *migratedObject = [[RLMObject alloc] init];
+
+	switch (fromVersion) {
+		case 1: {
+			// Version 1 Model
+			// @property NSString *firstName;
+			// @property NSString *lastName;
+			// @property NSString *dob;
+			NSString * dob = self[@"dob"];
+
+			NSDateFormatter *formatter = [NSDateFormatter new];
+			[formatter setDateFormatter:@"MM/dd/yyyy"];
+			NSDate *dobDate = [formatter dateFromString:dob];
+		
+			migratedObject[@"firstName"] = self[@"firstName"];
+			migratedObject[@"lastName"] = self[@"lastName"];
+			migratedObject[@"dob"] = dobDate;
+			migratedObject.version = 2; // Set model to version migrated to so that the next method call will know which condition to execute next
+			break;
+		}
+		case 2: {
+			// Version 2 Model
+			// @property NSString *firstName;
+			// @property NSString *lastName;
+			// @property NSDate *dob;
+			NSString *fullName = [NSString stringWithFormat: @"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+
+			migratedObject[@"fullName"] = fullName;
+			migratedObject[@"dob"] = self[@"dob"];
+			migratedObject.version = 3;
+			break;
+		}
+		case 3: { 
+			// This technically won't get called depending on implementation
+			// Version 3
+			// @property NSString *fullName;
+			// @property NSDate   *dob;
+			NSLog(@"Do nothing. Object is up-to-date.");
+			return self;
+		}
+		default: {
+			@throw [NSException exceptionWithName:@"realm:undefined_migration" 
+										   reason:[NSString stringWithFormat:@"No migration specified from version %lu", (unsigned long)fromVersion]
+                                         userInfo:nil];
+			break;
+		}
+	}
+
+	return migratedObject;
+}
 
 @end
 ```
