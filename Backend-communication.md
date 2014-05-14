@@ -35,18 +35,23 @@ The user/app developer can craft the mapping by implementing a protocol. The nam
 
 Let's look at an example on objects which are added from a backend server. The backend server can provide data about users in JSON:
 
-    { 'first_name' : 'Joe',
-      'last_name'  : 'Smith',
-      'bmi'        : 25
-    }
+```javascript
+{ 'first_name' : 'Joe',
+  'last_name'  : 'Smith',
+  'bmi'        : 25
+}
+```
+
 
 First we declare a class for our objects:
 
-    @interface Person : RLMObject <RLMJSONSerializing>
-    @property (nonatomic, copy) NSString *firstName;
-    @property (nonatomic, copy) NSString *lastName;
-    @property (nonatomic, copy) NSNumber *bmi;
-    @end
+```obj-c
+@interface Person : RLMObject <RLMJSONSerializing>
+@property (nonatomic, copy) NSString *firstName;
+@property (nonatomic, copy) NSString *lastName;
+@property (nonatomic, copy) NSNumber *bmi;
+@end
+```
  
 And we must implement selector to translate JSON keys to property names for the properties where the JSON key does not match the name:
 
@@ -63,11 +68,15 @@ And we must implement selector to translate JSON keys to property names for the 
 
 Adding a new `Person`:
 
-    RLMRealm *realm = [RLMRealm defaultRealm];
-    Person *user = (Person *)[[Person alloc] initInRealm:realm fromURL:@"http://realm.io/user.php?name=joe"];
+```obj-c
+RLMRealm *realm = [RLMRealm defaultRealm];
+Person *user = (Person *)[[Person alloc] initInRealm:realm fromURL:@"http://realm.io/user.php?name=joe"];
+```
 
 New users (instances of `Person`) can be created and send to the backend server (we should probably provide it on `RLMArray` level too): 
 
-    RLMRealm *realm = [RLMRealm defaultRealm];
-    RLMArray *users = [realm objectsWhere: ...];
-    [users sendToURL:@"http://realm.io/user.php"];
+```obj-c
+RLMRealm *realm = [RLMRealm defaultRealm];
+RLMArray *users = [realm objectsWhere: ...];
+[users sendToURL:@"http://realm.io/user.php"];
+```
