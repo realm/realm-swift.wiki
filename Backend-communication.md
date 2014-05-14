@@ -50,14 +50,16 @@ First we declare a class for our objects:
  
 And we must implement selector to translate JSON keys to property names for the properties where the JSON key does not match the name:
 
-   @implementation Person
-    + (NSDictionary *)JSONKeyPathsByPropertyKey {
-        return @{
-          "firstName": "first_name",
-          "lastName" : "last_name"
-       }
+```obj-c
+@implementation Person
++ (NSDictionary *)JSONKeyPathsByPropertyKey {
+    return @{
+        "firstName": "first_name",
+        "lastName" : "last_name"
     }
-    @end
+}
+@end
+```
 
 Adding a new `Person`:
 
