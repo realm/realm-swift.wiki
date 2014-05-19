@@ -35,8 +35,7 @@
         Person john = [Person lookup:@"name = 'John'"];
         Person tim  = [Person lookup:@"name = 'Tim'"];
     
-        // Make Tim a friend of John
-        [john.friends addObject:tim];
+        [john.friends addObject:tim]; // Add Tim as a friend
     }
     [realm commitWriteTransaction];
 }
