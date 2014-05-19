@@ -43,11 +43,13 @@ We should encourage all developers to add a migration check on application launc
   - Arbitrary mapping of one value to another. Examples
     
     ```
-    person.name = old_person.first_name + ' ' + old_person.last_name;
-    person.dog  = Dogs.where("some conditions are matched")[0];
-    person.status = "new";
+    object.name = old_object.first_name + ' ' + old_person.last_name;
+    object.dog  = Dogs.where("some conditions are matched")[0];
+    object.status = "new";
     …
     ```
+    
+    In the case of assignments from the previous version of the object (e.g. `person.name = old_person.first_name + ' ' + old_person.last_name;`), it is assumed that the old object will be accessed through the dynamic interface; on iOS, Dynamic objects will look & feel as if they came from the Typed interface (thanks to some work Ari is undertaking at the moment to generate RLMObject classes on the fly)
 
 ## Order of operations
 I should be able to apply any of the transformations in the previous section in some arbitrary order: for example, it’s very common to need to add a property (Object Schema operation), then fill it by copying the value from another object (Object Value operation), then delete the old object (Realm Schema operation)
