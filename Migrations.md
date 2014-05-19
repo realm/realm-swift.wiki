@@ -1,4 +1,4 @@
-Migrations are necessary because developers may choose to remove or edit the properties available for RLMObjects at different versions of their application. Similarly, they may introduce or remove new RLMObjects.
+Migrations are necessary because developers may choose to remove or edit the properties available for RLMObjects at different versions of their application. Similarly, they may introduce or remove new RLMObjects. Hence, they may face a situation where the code of the app expects a certain schema, but the file existing on disk was written by a previous version of the app, in a different schema. Migrations are a way to resolve this conflict by updating the file on disk to match the expectations of the current version of the code.
 
 ## When to start a migration
 We should encourage all developers to add a migration check on application launch. At that time, they should be able to manually specify which version of the schema this particular app is expecting (e.g. `ensureRealmAtVersion(4);`)
