@@ -11,7 +11,8 @@
     * move all tests to RealmTests/
     * test should run from xcodebuild or xctool
 * use one top-level .gitignore
-* Add (cocoapod) Podspec to repo at the root (source, will contribute to the CocoaPods’ public Specs repo later)
+* Add Podfile with the following line
+    * `pod 'Realm', :podspec => 'http://realm.io/Realm.podspec'`
 * Example apps
     * should be under their own directory under examples/
     * their name (folder + XCode project name) should begin with Realm and end in …Example, i.e. RealmStocksExample, RealmPerformanceExample, etc.
