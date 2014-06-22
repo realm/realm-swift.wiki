@@ -69,6 +69,7 @@ else {
 ```
 * There should be exactly one blank line between methods to aid in visual clarity and organization. Whitespace within methods should separate functionality, but often there should probably be new methods.
 * `@synthesize` and `@dynamic` should each be declared on new lines in the implementation.
+* Trim whitespace on whitespace-only lines. Xcode has a setting under "Text Editing"->"Automatically trim trailing whitespace"->"Including whitespace-only lines" that helps enforce this rule.
 
 ## Conditionals
 
