@@ -13,7 +13,11 @@ When using an RLMArray as a property on a model object, you are required to spec
 @property RLMArray<ObjectType> *arrayOfObjectType;
 ```
 
-Before using any type as is shown below, you first need to declare a protocol for that object type as follows:
+Before using ObjectType as shown, you first need create a protocol for ObjectType as follows:
+```
+RLM_ARRAY_TYPE(ObjectType)
+```
+or
 ```
 @protocol ObjectType <NSObject>
 @end
