@@ -6,10 +6,19 @@ RLMArray is the container type used in the Realm apis. It was designed to have a
 
 Unlike NSArray/NSMutableArray which can hold any NSObject, each RLMArray instance is limited to holding a single type of object. The object class each instance holds can be querying by checking the ```objectClassName``` property.
 
+When getting and RLMArray back from a query, the ```objectClassName``` property will already be set to the type of object the RLMArray instance holds.
+
 When using an RLMArray as a property on a model object, you are required to specify the type of object it holds in the object interface as follows:
 ```
 @property RLMArray<ObjectType> *arrayOfObjectType;
 ```
+
+Before using any type as is shown below, you first need to declare a protocol for that object type as follows:
+```
+@protocol ObjectType <NSObject>
+@end
+```
+This can be done once in the same place ObjectType is declared and reused anytime an RLMArray is declared with this type.
 
 ### RLMArrays scale to very large data sets
 
