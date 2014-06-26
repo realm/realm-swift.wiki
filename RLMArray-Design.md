@@ -17,7 +17,7 @@ Unlike a regular NSArray which holds existing instances of objects, RLMArray cre
 
 ### RLMArray limitations
 
-Due to current limitations, not all methods on RLMArray instances work under all conditions. The issues below will be resolved in a future release:
-* Mutations are not currently allowed on RLMArray instances returned from object queries and enumerations.
-* RLMArrays can't be manually created. You can only retrieve RLMArray instances by accessing properties of RLMObjects or by querying or enumerating objects.
+Due to current limitations, not all methods on RLMArray instances work under all conditions. The issues below are being worked on and will be resolved in a future release:
+* Mutations are not currently supported on RLMArray instances returned from object queries and enumerations. Attempting to mutate RLMArray instances obtained from queries will cause an exception to be thrown.
+* RLMArrays can't currently be created manually or individually persisted. You can currently only retrieve RLMArray instances by accessing RLMArray properties of RLMObjects or by querying/enumerating objects through one of the query apis. In the future we hope to support standalone creation and persistence of RLMArrays.
 
