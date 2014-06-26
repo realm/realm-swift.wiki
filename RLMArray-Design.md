@@ -17,12 +17,12 @@ Before using ObjectType as shown, you first need create a protocol for ObjectTyp
 ```
 RLM_ARRAY_TYPE(ObjectType)
 ```
-or
+which simply expands to:
 ```
 @protocol ObjectType <NSObject>
 @end
 ```
-This can be done once in the same place ObjectType is declared and reused anytime an RLMArray is declared with this type.
+If this protocol is defined in the same place ObjectType is declared, it can be reused for all classes which need an RLMArray of ObjectType.
 
 ### RLMArrays scale to very large data sets
 
