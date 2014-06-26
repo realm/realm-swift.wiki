@@ -1,6 +1,6 @@
 ### Introduction
 
-RLMArray is the container type used in the Realm apis. It was designed to have an interface similar to NSMutableArray to make use as simple as possible. Currently RLMArrays are used to represent a results set returned from any query or object enumeration calls to a realm or object type, and are used to store collections of objects as a property of a model object.
+RLMArray is the container type used in the Realm apis. It was designed to have an interface similar to NSMutableArray to simplify its use as much as possible. Currently RLMArrays are used to represent a results set returned from any query or object enumeration calls to a realm or object type, and are used to store collections of objects as a property of a model object.
 
 ### RLMArrays are typed
 
