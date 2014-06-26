@@ -20,4 +20,5 @@ Unlike a regular NSArray which holds existing instances of objects, RLMArray cre
 Due to current limitations, not all methods on RLMArray instances work under all conditions. The issues below are being worked on and will be resolved in a future release:
 * Mutations are not currently supported on RLMArray instances returned from object queries and enumerations. Attempting to add or remove objects to RLMArray instances obtained from queries will cause an exception to be thrown.
 * RLMArrays can't currently be created manually or individually persisted. You can currently only retrieve RLMArray instances by accessing RLMArray properties of RLMObjects or by querying/enumerating objects through one of the query apis. In the future we hope to support standalone creation and persistence of RLMArrays.
+* Querying is not supported on RLMArray properties on objects not yet added to a Realm - once an object is added to a realm, the RLMArray instance returned will be query-able.
 
