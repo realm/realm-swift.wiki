@@ -36,3 +36,6 @@ Due to current limitations, not all methods on RLMArray instances work under all
 * The contents of RLMArrays returned from queries change across transaction boundaries if the set of objects matching that query change. This is not the intended behavior - we would like the contents of an RLMArray to be fixed once returned from a query - due to the way TableViews are implemented in core this is not yet possible and will need to be fixed in the future. For now, users will have to update their ui after every transaction that may change an RLMArray used to back a ui element - if users fail to do this it's likely that their data and ui could end up in an inconsistent state causing crashes and other issues. 
 * The query apis are not supported on RLMArray properties on objects not yet added to a Realm - once an object is added to a realm, the RLMArray instance returned will become query-able.
 
+### Upcoming: RLMResults?
+
+In the future, we would like to introduce a new class that will always contain up-to-date query results and will be immutable. It will function as an alternative to RLMArrays once they are static and mutable, for people who want to use a reactive programming pattern.
