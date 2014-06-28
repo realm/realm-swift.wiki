@@ -34,25 +34,26 @@ The key problem in the current interface, is that while we get the `oldObject`, 
 An way to get around this could be to declare transformations for each version separately. Then they would each be guaranteed to get the correct in and out versions of the objects, and you would never have to update old versions:
 
 ```obj-c
-NSDictionary *migration = @{@1: @{
-                                @"Person": ^(RLMObject *oldObject, RLMObject *newObject) {
-                                    // combine name fields into a single field
-                                    newObject[@"fullName"] = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
-                                }},
-                            @2: @{
-                                @"Person": ^(RLMObject *oldObject, RLMObject *newObject) {
-                                    // give JP a dog
-                                    if ([newObject[@"fullName"] isEqualToString:@"JP McDonald"]) {
-                                        Pet *jpsDog = [[Pet alloc] initWithObject:@[@"Jimbo", @(AnimalTypeDog)]];
-                                        [newObject[@"pets"] addObject:jpsDog];
-                                    }
-                                }},
-                            @3: @{
-                                @"Pet": ^(RLMObject *oldObject, RLMObject *newObject) {
-                                    // convert type string to type enum
-                                    newObject[@"type"] = @([Pet animalTypeForString:oldObject[@"type"]]);
-                                }}
-                            };
+NSDictionary *migration = @{
+        @1: @{
+            @"Person": ^(RLMObject *oldObject, RLMObject *newObject) {
+                // combine name fields into a single field
+                newObject[@"fullName"] = [NSString stringWithFormat:@"%@ %@", oldObject[@"firstName"], oldObject[@"lastName"]];
+            }},
+        @2: @{
+            @"Person": ^(RLMObject *oldObject, RLMObject *newObject) {
+                // give JP a dog
+                if ([newObject[@"fullName"] isEqualToString:@"JP McDonald"]) {
+                    Pet *jpsDog = [[Pet alloc] initWithObject:@[@"Jimbo", @(AnimalTypeDog)]];
+                    [newObject[@"pets"] addObject:jpsDog];
+                }
+            }},
+        @3: @{
+            @"Pet": ^(RLMObject *oldObject, RLMObject *newObject) {
+                // convert type string to type enum
+                newObject[@"type"] = @([Pet animalTypeForString:oldObject[@"type"]]);
+            }}
+        };
 
 [RLMRealm applyMigrations:migration];
 ```
