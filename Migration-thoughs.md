@@ -29,7 +29,7 @@ RLMMigrationBlock migrationBlock = ^NSUInteger(RLMMigration *migration, NSUInteg
 
 # Declarative
 
-The key problem in the current interface, is that while we get the `oldObject`, it represents the object as it is in the current state on file. So you can't really true that you can use the contents in all the stages you go through.
+The key problem in the current interface, is that while we get the `oldObject`, it represents the object as it is in the current state on file. So you can't really be sure that the contents is valid for all migration stages.
 
 An way to get around this could be to declare transformations for each version separately. Then they would each be guaranteed to get the correct in and out versions of the objects, and you would never have to update old versions:
 
@@ -58,6 +58,8 @@ NSDictionary *migration = @{@1: @{
 ```
 
 One benefit of this would be that you could group transformations for each version together. So if there one version changed several classes, you could group the transformations together.
+
+I am not really happy with the NSDictionary syntax for defining the stages. Maybe we could find a more readable way to attain the same benefits.
 
 # Imperative
 
