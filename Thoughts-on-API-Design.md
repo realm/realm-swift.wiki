@@ -36,7 +36,7 @@ Note that this would not mean that you would remove the ability to give a dummy 
 
 ## It should not be a puzzle
 
-This means that it should not be needed to put multiple methods together to do a simple thing (especially not one that you have to do often).
+This means that users should not be forced to compose multiple methods together to do a simple thing (especially not one that you have to do often).
 
 An example of this is deletes. Today we only have a single method to delete objects:
 
@@ -54,6 +54,8 @@ For the users it should not be like a puzzle where they have to find just the ri
 - (void)deleteObjectsOfClass:(NSString *)className where:(id)predicate, ...;
 - (void)deleteAllObjectsOfClass:(NSString *)className;
 ```
+
+This is not only important for usability. The more clearly we can understand the intent of the user, the more we can optimize the underlying implementation. In the case of deletes, we really don't want to have to instantiate all the objects before we delete them (as would be needed with the current api). If the methods take a query or object class directly, we can pass that to the core engine, and delete all objects without ever having to instantiate any of them (which is a massive performance win).
 
 ## Avoid boilerplate code
 
