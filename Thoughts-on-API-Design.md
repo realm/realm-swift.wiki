@@ -6,7 +6,7 @@ When most developers design API's, they go for the "swiss army knife" of method 
 
 The problem comes when these methods are not accompanied with simplified methods for the most common use cases. This causes two problems. First that it makes it harder for the developer to find the right methods to use, and second that the result does not clearly express the intent of the code.
 
-There are two code smells that I think indicate bad (action rather than intent driven) API design:
+There are two design patterns that I think indicate bad (action rather than intent driven) API design:
 * Dummy values
 * Forced method composition
 
