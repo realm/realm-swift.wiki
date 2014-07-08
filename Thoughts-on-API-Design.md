@@ -55,7 +55,7 @@ For the users it should not be like a puzzle where they have to find just the ri
 - (void)deleteAllObjectsOfClass:(NSString *)className;
 ```
 
-This is not only important for usability. The more clearly we can understand the intent of the user, the more we can optimize the underlying implementation. In the case of deletes, we really don't want to have to instantiate all the objects before we delete them (as would be needed with the current api). If the methods take a query or object class directly, we can pass that to the core engine, and delete all objects without ever having to instantiate any of them (which is a massive performance win).
+This is not only important for usability, but also for performance. The more clearly we can understand the intent of the user, the more we can optimize the underlying implementation. In the case of deletes, we really don't want to have to instantiate all the objects before we delete them (as would be needed with the current api). If the methods take a query or object class directly, we can pass that to the core engine, and delete all objects without ever having to instantiate any of them (which is a massive performance win).
 
 ## Avoid boilerplate code
 
