@@ -27,7 +27,7 @@ The alternative is to (also) offer a simplified version of the method for this c
 
 ```obj-c
 // create object with default values
-EmployeeObject *employee = [EmployeeObject createInRealm:realm];
+EmployeeObject *employee = [EmployeeObject createWithDefaultValuesInRealm:realm];
 ```
 
 This clearly just creates the object, without involving any outside values in the creation. And if the you hoover over the method it will tell you that it creates an object with default values.
@@ -53,6 +53,18 @@ For the users it should not be like a puzzle where they have to find just the ri
 - (void)deleteObjects:(id)objects; // should take RLMArray or NSArray of RLMObjects
 - (void)deleteObjectsOfClass:(NSString *)className where:(id)predicate, ...;
 - (void)deleteAllObjectsOfClass:(NSString *)className;
+```
+
+Even better might be to have the methods directly on the objects and classes:
+
+```obj-c
+// RLMObject
++ (void)delete;
+- (void)deleteAll;
+
+// RLMArray
++ (void)deleteAll;
++ (void)deleteObjectsWhere:(id)predicate, ...;
 ```
 
 This is not only important for usability, but also for performance. The more clearly we can understand the intent of the user, the more we can optimize the underlying implementation. In the case of deletes, we really don't want to have to instantiate all the objects before we delete them (as would be needed with the current api). If the methods take a query or object class directly, we can pass that to the core engine, and delete all objects without ever having to instantiate any of them (which is a massive performance win).
