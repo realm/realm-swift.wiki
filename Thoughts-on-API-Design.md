@@ -61,9 +61,10 @@ Even better might be to have the methods directly on the objects and classes:
 // RLMObject
 + (void)delete;
 - (void)deleteAll;
+- (void)deleteObjectsWhere:(id)predicate, ...;
 
 // RLMArray
-+ (void)deleteAll;
++ (void)deleteAll; // this is distinct from `removeAllObjects`, which only remove the reference to the objects
 + (void)deleteObjectsWhere:(id)predicate, ...;
 ```
 
