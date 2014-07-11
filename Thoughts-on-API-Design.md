@@ -70,6 +70,22 @@ Even better might be to have the methods directly on the objects and classes:
 
 This is not only important for usability, but also for performance. The more clearly we can understand the intent of the user, the more we can optimize the underlying implementation. In the case of deletes, we really don't want to have to instantiate all the objects before we delete them (as would be needed with the current api). If the methods take a query or object class directly, we can pass that to the core engine, and delete all objects without ever having to instantiate any of them (which is a massive performance win).
 
+### JP's notes on deletion API's
+
+I'd much rather see more use of composition here. Consider only have a single `- (void)delete;` method on both `RLMObject` and `RLMArray`. This would mean that every time users want to perform operations on a filtered set of objects, they always just call `RLMObject +objectsInRealm:withPredicate:`.
+
+```objc
+// Delete a single object
+Dog *dog = [Dog new];
+dog.delete;
+
+// Delete all objects of a type
+[[Dog allObjects] delete];
+
+// Delete a filtered set of objects
+[[Dog objectsInRealm:realm withPredicateFormat:@"dog.name contains 'x'"] delete];
+```
+
 ## Avoid boilerplate code
 
 The main principle is that if we can see that users are writing the same code again and again, we should find ways to simplify it for them, and if we can find ways to do it that make their intent more clear we should do it, even if it takes adding more support methods
