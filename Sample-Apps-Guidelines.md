@@ -1,4 +1,4 @@
-When creating a sample iOS app to showcase TightDB, please follow these guidelines:
+When creating a sample iOS app, please follow these guidelines:
 
 **Repo Structure:** should include a README, optionally a screenshot of the app in action, a license file.
 
