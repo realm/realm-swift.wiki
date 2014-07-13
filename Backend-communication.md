@@ -1,8 +1,8 @@
 # Backend communication
 
-Today, many apps communicate with a server backend using a [REST](http://en.wikipedia.org/wiki/REST) interface. Moreover, [JSON](http://www.json.org) is used as data format. Even with the planned replication feature within Realm/TightDB we must support that apps might need to integrate with 3rd party web services.
+Today, many apps communicate with a server backend using a [REST](http://en.wikipedia.org/wiki/REST) interface. Moreover, [JSON](http://www.json.org) is used as data format. Even with the planned replication feature within Realm we must support that apps might need to integrate with 3rd party web services.
 
-The purpose of the present design document is to discuss the possibilities to enable backend communication within the context of our Objective C binding. 
+The purpose of the present design document is to discuss the possibilities to enable backend communication within the context of our Objective-C binding. 
 
 ## Network
 
