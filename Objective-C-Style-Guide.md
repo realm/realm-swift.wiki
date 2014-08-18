@@ -1,3 +1,7 @@
+**THE DOCUMENTATION FOR REALM IS AVAIlABLE AT [HTTP://REALM.IO](http://realm.io)**
+
+***
+
 *Note: Realm uses a variation on the NY Times styleguide. We only add, not modify. Take a look at [History](https://github.com/realm/realm-cocoa/wiki/Objective-C-Style-Guide/_history) for an overview of these additions.*
 
 
