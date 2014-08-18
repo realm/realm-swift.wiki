@@ -1,3 +1,7 @@
+**THE DOCUMENTATION FOR REALM IS AVAIlABLE AT [HTTP://REALM.IO](http://realm.io)**
+
+***
+
 When creating a sample iOS app, please follow these guidelines:
 
 **Repo Structure:** should include a README, optionally a screenshot of the app in action, a license file.
