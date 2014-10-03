@@ -1,4 +1,4 @@
-**THE DOCUMENTATION FOR REALM IS AVAILABLE AT [HTTP://REALM.IO](http://realm.io/docs/cocoa/latest)**
+**THE DOCUMENTATION FOR REALM IS AVAILABLE AT [REALM.IO/DOCS/COCOA/LATEST](http://realm.io/docs/cocoa/latest)**
 
 ***
 
